@@ -8,6 +8,11 @@
   "reviewers": ["AntondeGroot"],
   "packageRules": [
     {
+      "description": "Minor, patch, pin and digest updates merge themselves once the required `ci` check passes; GitHub's own auto-merge waits for it, as the ruleset on main requires it. Major updates still wait for a review.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    },
+    {
       "description": "The Pi runs the Python that Raspberry Pi OS ships (3.13), with Pillow, numpy and lgpio from apt built against it. .python-version follows the device, not the newest release, so it is changed by hand when the OS moves.",
       "matchFileNames": [".python-version"],
       "enabled": false
