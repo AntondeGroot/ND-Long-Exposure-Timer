@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The camera journal is a record of test shots on this phone; it means nothing on another. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="camera-journal.txt" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="camera-journal.txt" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+    Android 14 starts a connectedDevice foreground service only for an app that holds one
+    of a short list of permissions. The real camera supplies one: permission for the USB
+    device it is on. The fake camera has no USB device, so debug builds take one of the
+    plain permissions on that list instead. Release builds do not have it.
+    -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+</manifest>
