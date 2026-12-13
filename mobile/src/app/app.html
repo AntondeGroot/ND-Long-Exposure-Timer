@@ -1,0 +1,32 @@
+<main>
+  <p class="state">
+    @switch (state().kind) {
+      @case ('open') { Shutter open, closes in {{ secondsLeft() }} s }
+      @case ('opening') { Opening the shutter }
+      @case ('writingFrame') { Camera is saving the frame }
+      @case ('done') { Done }
+      @case ('cancelled') { Cancelled, shutter closed }
+      @case ('notStarted') { Shutter did not open }
+      @case ('shutterStateUnknown') { Shutter may still be open, check the camera }
+      @default { Ready }
+    }
+  </p>
+
+  <div class="durations">
+    @for (millis of durations; track millis) {
+      <button
+        type="button"
+        [class.chosen]="millis === chosen()"
+        [disabled]="running()"
+        (click)="chosen.set(millis)">
+        {{ millis / 1000 }} s
+      </button>
+    }
+  </div>
+
+  @if (running()) {
+    <button type="button" (click)="cancel()">Cancel</button>
+  } @else {
+    <button type="button" (click)="shoot()">SHOOT</button>
+  }
+</main>

@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ND Timer</string>
+    <string name="title_activity_main">ND Timer</string>
+    <string name="package_name">io.github.antondegroot.ndtimer</string>
+    <string name="custom_url_scheme">io.github.antondegroot.ndtimer</string>
+    <string name="notification_channel">Exposure in progress</string>
+    <string name="cancel">Cancel</string>
+    <string name="state_opening">Opening the shutter</string>
+    <string name="state_open">Shutter open</string>
+    <string name="state_writing">Camera is saving the frame</string>
+    <string name="state_done">Done</string>
+    <string name="state_cancelled">Cancelled, shutter closed</string>
+    <string name="state_not_started">Shutter did not open</string>
+    <string name="state_unknown">Shutter may still be open, check the camera</string>
+</resources>
