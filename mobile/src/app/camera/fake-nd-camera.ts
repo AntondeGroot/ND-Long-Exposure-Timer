@@ -5,7 +5,7 @@ import type { ExposureState, NdCameraPlugin, ShotRequest } from './nd-camera';
 const FRAME_WRITE_MILLIS = 3_000;
 
 /** Stands in for the Kotlin plugin in a desktop browser: the same dusk scene, and no camera. */
-export class FakeNdCamera extends WebPlugin implements NdCameraPlugin {
+class FakeNdCamera extends WebPlugin implements NdCameraPlugin {
   private state: ExposureState = { kind: 'idle' };
   private nextStep?: ReturnType<typeof setTimeout>;
 
@@ -52,3 +52,6 @@ export class FakeNdCamera extends WebPlugin implements NdCameraPlugin {
     this.notifyListeners('exposureState', state);
   }
 }
+
+/** One for the whole app: Capacitor may load this more than once while the app starts. */
+export const fakeNdCamera = new FakeNdCamera();

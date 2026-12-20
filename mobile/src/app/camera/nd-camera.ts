@@ -40,7 +40,7 @@ export interface NdCameraPlugin {
 }
 
 const NdCamera = registerPlugin<NdCameraPlugin>('NdCamera', {
-  web: () => import('./fake-nd-camera').then(({ FakeNdCamera }) => new FakeNdCamera()),
+  web: () => import('./fake-nd-camera').then(({ fakeNdCamera }) => fakeNdCamera),
 });
 
 /** Injected rather than imported, so that a test can bring its own camera. */
