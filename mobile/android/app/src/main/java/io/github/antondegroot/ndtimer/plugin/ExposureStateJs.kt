@@ -7,13 +7,16 @@ import io.github.antondegroot.ndtimer.exposure.ExposureState
 /**
  * An [ExposureState] in the shape mobile/src/app/camera/nd-camera.ts expects.
  *
- * The close time leaves the phone as wall-clock time. JavaScript has no boot clock, and
+ * Times leave Kotlin as wall-clock time. JavaScript has no boot clock, and
  * the WebView only has to draw a countdown, not time the shot.
  */
 fun ExposureState.toJs(clock: BootClock, wallClockMillis: Long): JSObject {
+    fun toWallClock(bootMillis: Long) = wallClockMillis + (bootMillis - clock.millis())
     val js = JSObject().put("kind", kind())
     when (this) {
-        is ExposureState.Open -> js.put("closesAtEpochMillis", wallClockMillis + (closesAt - clock.millis()))
+        is ExposureState.Delaying -> js.put("opensAtEpochMillis", toWallClock(opensAt))
+        is ExposureState.Open ->
+            js.put("openedAtEpochMillis", toWallClock(openedAt)).put("closesAtEpochMillis", toWallClock(closesAt))
         is ExposureState.NotStarted -> js.put("reason", reason)
         is ExposureState.ShutterStateUnknown -> js.put("reason", reason)
         else -> Unit
@@ -24,6 +27,7 @@ fun ExposureState.toJs(clock: BootClock, wallClockMillis: Long): JSObject {
 private fun ExposureState.kind(): String =
     when (this) {
         ExposureState.Idle -> "idle"
+        is ExposureState.Delaying -> "delaying"
         ExposureState.Opening -> "opening"
         is ExposureState.Open -> "open"
         ExposureState.WritingFrame -> "writingFrame"

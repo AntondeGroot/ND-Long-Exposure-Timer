@@ -12,6 +12,7 @@ import io.github.antondegroot.ndtimer.camera.FakeCameraSession
 import io.github.antondegroot.ndtimer.exposure.BootClock
 import io.github.antondegroot.ndtimer.exposure.BulbExposure
 import io.github.antondegroot.ndtimer.exposure.ExposureState
+import io.github.antondegroot.ndtimer.exposure.ShotRequest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,8 +20,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.io.File
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Owns the camera session for the whole of a shot.
@@ -46,21 +45,21 @@ class ExposureService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
-            ExposureCommands.ACTION_SHOOT -> shoot(intent.getLongExtra(ExposureCommands.EXTRA_MILLIS, 0).milliseconds)
+            ExposureCommands.ACTION_SHOOT -> shoot(ExposureCommands.requestIn(intent))
             ExposureCommands.ACTION_CANCEL -> shot?.cancel()
         }
         return START_NOT_STICKY
     }
 
     /** A second SHOOT during a shot is ignored, but Android still wants the foreground call. */
-    private fun shoot(duration: Duration) {
+    private fun shoot(request: ShotRequest) {
         val alreadyShooting = shot?.isActive == true
         if (!alreadyShooting) ExposureStatus.publish(ExposureState.Opening)
         goForeground()
         if (alreadyShooting) return
-        wakeLock.holdFor(duration)
+        wakeLock.holdFor(request.delay + request.exposure)
         val exposure = BulbExposure(cameraSession(), clock, ::publish)
-        shot = scope.launch { exposure.run(duration) }.also { it.invokeOnCompletion { finish() } }
+        shot = scope.launch { exposure.run(request) }.also { it.invokeOnCompletion { finish() } }
     }
 
     private fun goForeground() {

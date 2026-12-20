@@ -7,12 +7,17 @@ const DUSK = { iso: 100, aperture: 11, shutterSeconds: 1 / 60 };
 
 describe('MainScreen', () => {
   const readExposure = vi.fn();
+  const shoot = vi.fn();
+  const getState = vi.fn().mockResolvedValue({ kind: 'idle' });
   let fixture: ComponentFixture<MainScreen>;
 
   beforeEach(() => {
     readExposure.mockReset().mockResolvedValue(DUSK);
     TestBed.configureTestingModule({
-      providers: [provideRouter([]), { provide: ND_CAMERA, useValue: { readExposure } }],
+      providers: [
+        provideRouter([]),
+        { provide: ND_CAMERA, useValue: { readExposure, shoot, getState, addListener: vi.fn() } },
+      ],
     });
     fixture = TestBed.createComponent(MainScreen);
   });
@@ -52,6 +57,12 @@ describe('MainScreen', () => {
 
     expect(text()).toContain('Camera did not answer');
     expect(row('Filters')).toBe('ND64');
+  });
+
+  it('shoots the time on screen, also without a SYNC', async () => {
+    await press('Shoot');
+
+    expect(shoot).toHaveBeenCalledWith({ exposureMillis: 1000, delayMillis: 8000 });
   });
 
   function text(): string {

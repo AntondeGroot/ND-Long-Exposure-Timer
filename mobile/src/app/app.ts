@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CameraShot } from './camera/camera-shot';
+import { ShotScreen } from './shot-screen/shot-screen';
 
+/** A running shot covers whichever screen is open, also when the app starts during one. */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: '<router-outlet />',
+  imports: [RouterOutlet, ShotScreen],
+  template: `
+    <div [inert]="shot.needsScreen()"><router-outlet /></div>
+    @if (shot.needsScreen()) {
+      <app-shot-screen />
+    }
+  `,
 })
-export class App {}
+export class App {
+  protected readonly shot = inject(CameraShot);
+}

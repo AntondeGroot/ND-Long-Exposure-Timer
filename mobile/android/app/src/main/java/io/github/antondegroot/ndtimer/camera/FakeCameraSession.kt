@@ -8,6 +8,9 @@ import kotlinx.coroutines.delay
  * on the cable.
  */
 class FakeCameraSession(private val journal: CameraJournal) : CameraSession {
+    override suspend fun apply(settings: CameraSettings) =
+        journal.record("SET iso=${settings.iso} aperture=${settings.aperture}")
+
     override suspend fun openShutter() = journal.record("OPEN")
 
     override suspend fun closeShutter() = journal.record("CLOSE")

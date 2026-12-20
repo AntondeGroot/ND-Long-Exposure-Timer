@@ -31,13 +31,14 @@ class ExposureNotification(private val context: Context, private val clock: Boot
                 .setContentTitle(context.getString(titleOf(state)))
                 .setOngoing(state.isRunning())
                 .setCategory(Notification.CATEGORY_PROGRESS)
-        if (state is ExposureState.Open) showCountdown(builder, state)
+        if (state is ExposureState.Delaying) countDownTo(builder, state.opensAt)
+        if (state is ExposureState.Open) countDownTo(builder, state.closesAt)
         if (state.isRunning()) builder.addAction(cancelAction())
         return builder.build()
     }
 
-    private fun showCountdown(builder: Notification.Builder, state: ExposureState.Open) {
-        val remaining = state.closesAt - clock.millis()
+    private fun countDownTo(builder: Notification.Builder, moment: Long) {
+        val remaining = moment - clock.millis()
         builder
             .setWhen(System.currentTimeMillis() + remaining)
             .setUsesChronometer(true)
@@ -58,6 +59,7 @@ class ExposureNotification(private val context: Context, private val clock: Boot
     private fun titleOf(state: ExposureState): Int =
         when (state) {
             ExposureState.Idle, ExposureState.Opening -> R.string.state_opening
+            is ExposureState.Delaying -> R.string.state_delaying
             is ExposureState.Open -> R.string.state_open
             ExposureState.WritingFrame -> R.string.state_writing
             ExposureState.Done -> R.string.state_done
@@ -73,4 +75,7 @@ class ExposureNotification(private val context: Context, private val clock: Boot
 }
 
 fun ExposureState.isRunning(): Boolean =
-    this is ExposureState.Open || this == ExposureState.WritingFrame || this == ExposureState.Opening
+    when (this) {
+        is ExposureState.Delaying, ExposureState.Opening, is ExposureState.Open, ExposureState.WritingFrame -> true
+        else -> false
+    }

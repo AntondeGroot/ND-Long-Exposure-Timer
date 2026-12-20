@@ -1,0 +1,46 @@
+<p class="scenario">{{ plan().scenario.name }}</p>
+
+<div class="now" role="status">
+  @switch (shot.state().kind) {
+    @case ('delaying') {
+      <p>Shutter opens in</p>
+      <p class="time" aria-live="off">{{ secondsToOpen() }} s</p>
+      <p>Let the tripod go still.</p>
+    }
+    @case ('opening') {
+      <p>Opening the shutter</p>
+    }
+    @case ('open') {
+      <p>Shutter open</p>
+      <p class="time" aria-live="off">{{ exposure()?.left }}</p>
+      <progress [value]="exposure()?.done" aria-label="Exposure"></progress>
+      <p aria-live="off">{{ exposure()?.elapsed }} of {{ exposure()?.total }}</p>
+    }
+    @case ('writingFrame') {
+      <p>Shutter closed. The camera is saving the photo.</p>
+    }
+    @case ('notStarted') {
+      <h1>The shutter did not open</h1>
+      <p>Check that the camera is on and the cable is in, then shoot again.</p>
+    }
+    @case ('shutterStateUnknown') {
+      <h1>The shutter may still be open</h1>
+      <p>The camera stopped answering. Look at the camera and close the shutter there.</p>
+    }
+  }
+</div>
+
+@switch (shot.state().kind) {
+  @case ('delaying') {
+    <app-hold-button (held)="shot.cancel()">Hold to cancel</app-hold-button>
+  }
+  @case ('open') {
+    <app-hold-button (held)="shot.cancel()">Hold to cancel</app-hold-button>
+  }
+  @case ('notStarted') {
+    <button type="button" class="back" (click)="shot.dismiss()">Back</button>
+  }
+  @case ('shutterStateUnknown') {
+    <button type="button" class="back" (click)="shot.dismiss()">Back</button>
+  }
+}

@@ -15,7 +15,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * What the Angular app can ask of the camera. It only passes requests on: the shot itself
@@ -37,14 +36,20 @@ class NdCameraPlugin : Plugin() {
 
     @PluginMethod
     fun shoot(call: PluginCall) {
-        val millis = call.getLong("millis") ?: return call.reject("millis is required")
-        ExposureCommands.shoot(context, millis.milliseconds)
+        val request = call.shotRequest() ?: return call.reject("exposureMillis and delayMillis are required")
+        ExposureCommands.shoot(context, request)
         call.resolve()
     }
 
     @PluginMethod
     fun cancel(call: PluginCall) {
         ExposureCommands.cancel(context)
+        call.resolve()
+    }
+
+    @PluginMethod
+    fun dismiss(call: PluginCall) {
+        ExposureStatus.dismiss()
         call.resolve()
     }
 
