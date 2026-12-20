@@ -1,0 +1,46 @@
+<dl>
+  <div>
+    <dt>Base</dt>
+    <dd>{{ base() }}</dd>
+  </div>
+  <div>
+    <dt>ISO</dt>
+    @if (plan().byHand; as byHand) {
+      <dd class="stepper">
+        <button type="button" aria-label="Lower ISO" (click)="stepIso(byHand.iso, -1)">−</button>
+        <span>{{ byHand.iso }}</span>
+        <button type="button" aria-label="Higher ISO" (click)="stepIso(byHand.iso, 1)">+</button>
+      </dd>
+    } @else {
+      <dd>{{ iso() }}</dd>
+    }
+  </div>
+  <div>
+    <dt>Aperture</dt>
+    @if (plan().byHand; as byHand) {
+      <dd class="stepper">
+        <button type="button" aria-label="Wider" (click)="stepAperture(byHand.aperture, -1)">
+          −
+        </button>
+        <span>f/{{ byHand.aperture }}</span>
+        <button type="button" aria-label="Narrower" (click)="stepAperture(byHand.aperture, 1)">
+          +
+        </button>
+      </dd>
+    } @else {
+      <dd>{{ aperture() }}</dd>
+    }
+  </div>
+  <div>
+    <dt>Filters</dt>
+    <dd>{{ filters() }}</dd>
+  </div>
+  <div>
+    <dt>Deviation</dt>
+    <dd>{{ deviation() }}</dd>
+  </div>
+  <div>
+    <dt>Scenario</dt>
+    <dd>{{ plan().scenario.name }}</dd>
+  </div>
+</dl>

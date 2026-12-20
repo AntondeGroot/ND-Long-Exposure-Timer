@@ -1,0 +1,19 @@
+<app-time-panel [note]="note()" />
+
+<div class="chooser" role="group" aria-label="Who chooses the ISO and aperture">
+  <button
+    type="button"
+    [attr.aria-pressed]="isAuto()"
+    [disabled]="!planner.plan().scenario.usesFilters"
+    (click)="planner.switchToAuto()"
+  >
+    Auto
+  </button>
+  <button type="button" [attr.aria-pressed]="!isAuto()" (click)="planner.switchToManual()">
+    Manual
+  </button>
+</div>
+
+<app-recipe-rows />
+
+<button type="button" class="sync" [disabled]="isReading()" (click)="camera.sync()">Sync</button>

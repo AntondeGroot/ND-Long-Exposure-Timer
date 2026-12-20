@@ -1,0 +1,18 @@
+<p class="status">
+  <span role="status">{{ note() }}</span>
+  @if (plan().isTimeHandSet) {
+    <span>Set by hand</span>
+  }
+</p>
+<p class="time">{{ time() }}</p>
+<p class="aim">
+  {{ aim() }}
+  @switch (direction()) {
+    @case ('longer') {
+      <strong>▲ longer</strong>
+    }
+    @case ('shorter') {
+      <strong>▼ shorter</strong>
+    }
+  }
+</p>

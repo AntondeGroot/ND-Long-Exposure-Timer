@@ -1,1 +1,46 @@
-/* You can add global styles to this file, and also import other style files */
+/* Barlow comes from road signs and number plates: figures made to be read at a distance. */
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-600.css';
+
+:root {
+  /* Both ends of the glass keep white text above 4.5:1. */
+  --glass-clear: #3a6f95;
+  --glass-dense: #0c1a33;
+  --on-glass: #fff;
+  --paper: #f3f7fa;
+  --recess: #d9e4ec;
+  --ink: #13233a;
+  --ink-quiet: #4a5f76;
+
+  --edge: 1.25rem;
+  --touch: 3rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 1.125rem/1.3 Barlow,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--glass-clear);
+  outline-offset: 2px;
+}

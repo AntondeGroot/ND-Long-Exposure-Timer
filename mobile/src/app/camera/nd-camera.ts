@@ -1,4 +1,6 @@
+import { InjectionToken } from '@angular/core';
 import { registerPlugin, type PluginListenerHandle } from '@capacitor/core';
+import type { Exposure } from '../exposure/exposure-maths';
 
 /**
  * Where a shot is. Mirrors ExposureState in the native plugin, which owns the shot:
@@ -15,6 +17,8 @@ export type ExposureState =
   | { kind: 'shutterStateUnknown'; reason: string };
 
 export interface NdCameraPlugin {
+  /** The ISO, aperture and shutter the camera is metering now. */
+  readExposure(): Promise<Exposure>;
   shoot(options: { millis: number }): Promise<void>;
   cancel(): Promise<void>;
   /** The state now, for a screen that was away while the shot ran. */
@@ -25,4 +29,12 @@ export interface NdCameraPlugin {
   ): Promise<PluginListenerHandle>;
 }
 
-export const NdCamera = registerPlugin<NdCameraPlugin>('NdCamera');
+const NdCamera = registerPlugin<NdCameraPlugin>('NdCamera', {
+  web: () => import('./fake-nd-camera').then(({ FakeNdCamera }) => new FakeNdCamera()),
+});
+
+/** Injected rather than imported, so that a test can bring its own camera. */
+export const ND_CAMERA = new InjectionToken<NdCameraPlugin>('NdCamera', {
+  providedIn: 'root',
+  factory: () => NdCamera,
+});

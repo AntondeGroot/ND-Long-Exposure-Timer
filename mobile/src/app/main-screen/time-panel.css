@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) var(--edge) 1.25rem;
+  background: color-mix(in oklab, var(--glass-dense) var(--density), var(--glass-clear));
+  color: var(--on-glass);
+  transition: background-color 400ms ease-out;
+}
+
+p {
+  margin: 0;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+}
+
+.time {
+  margin: 1.25rem 0 0.25rem;
+  font-size: clamp(4rem, 24vw, 7rem);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.aim {
+  min-height: 1.5em;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
