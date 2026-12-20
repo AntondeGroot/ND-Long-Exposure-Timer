@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+h1 {
+  margin: 0;
+  padding: calc(0.75rem + env(safe-area-inset-top, 0px)) var(--edge) 0.75rem;
+  background: var(--glass-dense);
+  color: var(--on-glass);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+}
+
+/* Stays in reach at the bottom of a list that scrolls. */
+footer {
+  position: sticky;
+  bottom: 0;
+  padding: 0.75rem var(--edge) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  background: var(--paper);
+}
+
+button {
+  width: 100%;
+  min-height: 3.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}

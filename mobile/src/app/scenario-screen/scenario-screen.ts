@@ -3,10 +3,12 @@ import { Component, computed, inject } from '@angular/core';
 import { SCENARIOS, type Scenario } from '../scenarios/scenario';
 import { rangeLabel } from '../scenarios/time-range';
 import { ShotPlanner } from '../shot-plan/shot-planner';
+import { SubScreen } from '../sub-screen/sub-screen';
 
 /** Every scenario with the times it wants. Choosing one sets its time and goes back. */
 @Component({
   selector: 'app-scenario-screen',
+  imports: [SubScreen],
   templateUrl: './scenario-screen.html',
   styleUrl: './scenario-screen.css',
 })
@@ -23,10 +25,6 @@ export class ScenarioScreen {
 
   protected choose(scenario: Scenario): void {
     this.planner.chooseScenario(scenario);
-    this.goBack();
-  }
-
-  protected goBack(): void {
     this.location.back();
   }
 }

@@ -1,4 +1,5 @@
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { ShotPlanner } from '../shot-plan/shot-planner';
 import { TimePanel } from './time-panel';
 
@@ -6,6 +7,7 @@ describe('TimePanel', () => {
   let fixture: ComponentFixture<TimePanel>;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     fixture = TestBed.createComponent(TimePanel);
     fixture.componentRef.setInput('note', '');
     await fixture.whenStable();

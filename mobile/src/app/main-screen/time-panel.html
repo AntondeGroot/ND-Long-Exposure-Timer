@@ -1,9 +1,10 @@
-<p class="status">
+<div class="status">
   <span role="status">{{ note() }}</span>
   @if (isTimeHandSet()) {
-    <span>Set by hand</span>
+    <span class="tag">Set by hand</span>
   }
-</p>
+  <a routerLink="/settings">Settings</a>
+</div>
 
 <div class="dial">
   @if (isSetting()) {

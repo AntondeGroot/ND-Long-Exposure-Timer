@@ -1,0 +1,62 @@
+<app-sub-screen heading="Settings">
+  <section>
+    <h2>Shutter delay</h2>
+    <p>Gives the tripod time to go still after you press Shoot.</p>
+    <div class="row">
+      <span>Delay</span>
+      <app-stepper
+        [value]="delay()"
+        lower="Shorter delay"
+        higher="Longer delay"
+        (step)="stepDelay($event)"
+      />
+    </div>
+  </section>
+
+  <section>
+    <h2>Camera limits</h2>
+    <p>Auto stays within these. Manual does not.</p>
+    <div class="row">
+      <span>Highest ISO</span>
+      <app-stepper
+        [value]="settings().highestIso"
+        lower="Lower ISO limit"
+        higher="Higher ISO limit"
+        (step)="stepHighestIso($event)"
+      />
+    </div>
+    <div class="row">
+      <span>Widest aperture</span>
+      <app-stepper
+        [value]="'f/' + settings().lowestAperture"
+        lower="Widest aperture: lower f-number"
+        higher="Widest aperture: higher f-number"
+        (step)="stepLowestAperture($event)"
+      />
+    </div>
+    <div class="row">
+      <span>Narrowest aperture</span>
+      <app-stepper
+        [value]="'f/' + settings().highestAperture"
+        lower="Narrowest aperture: lower f-number"
+        higher="Narrowest aperture: higher f-number"
+        (step)="stepHighestAperture($event)"
+      />
+    </div>
+  </section>
+
+  <section>
+    <h2>Filters in your bag</h2>
+    <p>Auto only asks for these.</p>
+    @for (filter of filters; track filter.name) {
+      <label class="row">
+        {{ filter.name }}
+        <input
+          type="checkbox"
+          [checked]="settings().filterBag.includes(filter)"
+          (change)="toggle(filter)"
+        />
+      </label>
+    }
+  </section>
+</app-sub-screen>

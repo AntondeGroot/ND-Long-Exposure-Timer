@@ -32,20 +32,6 @@ dd {
   text-align: right;
 }
 
-.stepper {
-  display: grid;
-  grid-template-columns: var(--touch) 5rem var(--touch);
-  align-items: center;
-  text-align: center;
-}
-
-.stepper button {
-  height: 2.75rem;
-  border-radius: 0.5rem;
-  background: var(--recess);
-  font-size: 1.5rem;
-}
-
 .opens {
   display: flex;
   align-items: center;

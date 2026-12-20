@@ -1,18 +1,16 @@
-<h1>Scenario</h1>
-
-<ul>
-  @for (scenario of scenarios; track scenario.name) {
-    <li>
-      <button
-        type="button"
-        [attr.aria-current]="scenario === chosen() ? 'true' : null"
-        (click)="choose(scenario)"
-      >
-        <span>{{ scenario.name }}</span>
-        <span class="times">{{ times(scenario) }}</span>
-      </button>
-    </li>
-  }
-</ul>
-
-<button type="button" class="back" (click)="goBack()">Back</button>
+<app-sub-screen heading="Scenario">
+  <ul>
+    @for (scenario of scenarios; track scenario.name) {
+      <li>
+        <button
+          type="button"
+          [attr.aria-current]="scenario === chosen() ? 'true' : null"
+          (click)="choose(scenario)"
+        >
+          <span>{{ scenario.name }}</span>
+          <span class="times">{{ times(scenario) }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+</app-sub-screen>
