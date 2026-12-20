@@ -7,8 +7,10 @@
   --glass-clear: #3a6f95;
   --glass-dense: #0c1a33;
   --on-glass: #fff;
+  --on-glass-faint: color-mix(in srgb, var(--on-glass) 16%, transparent);
   /* Only for the shutter: the Shoot button and the bar while it is open. */
   --shutter: #f2ac3d;
+  --on-shutter: #13233a;
   --paper: #f3f7fa;
   --recess: #d9e4ec;
   --ink: #13233a;
@@ -19,6 +21,21 @@
 
   /* Behind the app while it starts: black, because a white flash undoes a dark-adapted eye. */
   background: #000;
+}
+
+/* Only the red of each pixel is ever lit. Any green or blue costs the eye its night vision. */
+:root.night {
+  --glass-clear: #2a0000;
+  --glass-dense: #000;
+  --on-glass: #f00;
+  --shutter: #f00;
+  --on-shutter: #000;
+  --paper: #000;
+  --recess: #300;
+  --ink: #f00;
+  --ink-quiet: #f00;
+
+  color-scheme: dark;
 }
 
 * {
@@ -41,6 +58,12 @@ app-root {
   background: var(--paper);
 }
 
+button,
+a {
+  /* Android's own flash on a tap is blue. */
+  -webkit-tap-highlight-color: transparent;
+}
+
 button {
   padding: 0;
   border: 0;
@@ -51,6 +74,6 @@ button {
 }
 
 button:focus-visible {
-  outline: 3px solid var(--glass-clear);
+  outline: 3px solid var(--ink);
   outline-offset: 2px;
 }

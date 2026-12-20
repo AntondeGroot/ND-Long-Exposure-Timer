@@ -12,6 +12,7 @@ describe('saved settings', () => {
       lowestAperture: 4,
       highestAperture: 16,
       delaySeconds: 0,
+      nightMode: true,
     };
 
     saveSettings(mine);

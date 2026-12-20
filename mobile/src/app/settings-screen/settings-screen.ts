@@ -50,6 +50,13 @@ export class SettingsScreen {
     }));
   }
 
+  protected toggleNightMode(): void {
+    this.planner.changeSettings((settings) => ({
+      ...settings,
+      nightMode: !settings.nightMode,
+    }));
+  }
+
   protected toggle(filter: NdFilter): void {
     this.planner.changeSettings((settings) => ({
       ...settings,

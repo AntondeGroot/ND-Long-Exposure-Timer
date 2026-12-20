@@ -19,11 +19,12 @@ export function saveSettings({ filterBag, ...limits }: Settings): void {
 /** Anything missing, damaged or no longer known falls back to the default for that setting. */
 export function savedSettings(): Settings {
   const saved = readSaved();
-  const limits = {
+  const simple = {
     highestIso: oneOf(STANDARD_ISOS, saved['highestIso'], DEFAULT_SETTINGS.highestIso),
     delaySeconds: oneOf(DELAYS_SECONDS, saved['delaySeconds'], DEFAULT_SETTINGS.delaySeconds),
+    nightMode: saved['nightMode'] === true,
   };
-  return { ...limits, ...lensOf(saved), filterBag: bagOf(saved['filters']) };
+  return { ...simple, ...lensOf(saved), filterBag: bagOf(saved['filters']) };
 }
 
 function readSaved(): Record<string, unknown> {

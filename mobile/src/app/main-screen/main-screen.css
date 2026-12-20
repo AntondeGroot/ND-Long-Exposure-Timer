@@ -56,4 +56,5 @@ app-recipe-rows {
 
 .shoot {
   background: var(--shutter);
+  color: var(--on-shutter);
 }

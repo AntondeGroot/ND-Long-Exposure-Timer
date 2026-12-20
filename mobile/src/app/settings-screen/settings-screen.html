@@ -1,5 +1,14 @@
 <app-sub-screen heading="Settings">
   <section>
+    <h2>Screen</h2>
+    <p>Red on black, so your eyes stay used to the dark.</p>
+    <label class="row">
+      Night mode
+      <input type="checkbox" [checked]="settings().nightMode" (change)="toggleNightMode()" />
+    </label>
+  </section>
+
+  <section>
     <h2>Shutter delay</h2>
     <p>Gives the tripod time to go still after you press Shoot.</p>
     <div class="row">
