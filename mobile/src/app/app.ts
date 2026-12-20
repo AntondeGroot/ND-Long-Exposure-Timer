@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
-import { MainScreen } from './main-screen/main-screen';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [MainScreen],
-  template: '<app-main-screen />',
+  imports: [RouterOutlet],
+  template: '<router-outlet />',
 })
 export class App {}

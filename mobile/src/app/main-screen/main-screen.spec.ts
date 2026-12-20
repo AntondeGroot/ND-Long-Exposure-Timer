@@ -1,4 +1,5 @@
 import { TestBed, type ComponentFixture } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { ND_CAMERA } from '../camera/nd-camera';
 import { MainScreen } from './main-screen';
 
@@ -11,7 +12,7 @@ describe('MainScreen', () => {
   beforeEach(() => {
     readExposure.mockReset().mockResolvedValue(DUSK);
     TestBed.configureTestingModule({
-      providers: [{ provide: ND_CAMERA, useValue: { readExposure } }],
+      providers: [provideRouter([]), { provide: ND_CAMERA, useValue: { readExposure } }],
     });
     fixture = TestBed.createComponent(MainScreen);
   });

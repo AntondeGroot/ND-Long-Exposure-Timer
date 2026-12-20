@@ -1,18 +1,48 @@
 <p class="status">
   <span role="status">{{ note() }}</span>
-  @if (plan().isTimeHandSet) {
+  @if (isTimeHandSet()) {
     <span>Set by hand</span>
   }
 </p>
-<p class="time">{{ time() }}</p>
-<p class="aim">
-  {{ aim() }}
-  @switch (direction()) {
-    @case ('longer') {
-      <strong>▲ longer</strong>
-    }
-    @case ('shorter') {
-      <strong>▼ shorter</strong>
-    }
+
+<div class="dial">
+  @if (isSetting()) {
+    <button type="button" appRepeatOnHold aria-label="Shorter" (click)="stepShorter()">◀</button>
   }
-</p>
+  <button
+    type="button"
+    class="time"
+    aria-description="Tap to set the time"
+    [attr.aria-expanded]="isSetting()"
+    (click)="toggleSetting()"
+  >
+    {{ time() }}
+  </button>
+  @if (isSetting()) {
+    <button type="button" appRepeatOnHold aria-label="Longer" (click)="stepLonger()">▶</button>
+  }
+</div>
+
+@if (isSetting()) {
+  <div class="seconds">
+    <button type="button" appRepeatOnHold [disabled]="!canDropSecond()" (click)="dropSecond()">
+      −1 s
+    </button>
+    <button type="button" class="done" (click)="toggleSetting()">Done</button>
+    <button type="button" appRepeatOnHold [disabled]="!canAddSecond()" (click)="addSecond()">
+      +1 s
+    </button>
+  </div>
+} @else {
+  <p class="aim">
+    {{ aim() }}
+    @switch (direction()) {
+      @case ('longer') {
+        <strong>▲ longer</strong>
+      }
+      @case ('shorter') {
+        <strong>▼ shorter</strong>
+      }
+    }
+  </p>
+}

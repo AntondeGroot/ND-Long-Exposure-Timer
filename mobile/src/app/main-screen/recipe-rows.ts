@@ -1,6 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { formatExposure } from '../exposure/format-exposure';
 import { filterLabel } from '../filters/filter-choice';
+import { RepeatOnHold } from '../press/repeat-on-hold';
 import { APERTURES, STANDARD_ISOS, stepped } from '../recipe/camera-ladders';
 import { errorLabel } from '../recipe/recipe';
 import { ShotPlanner } from '../shot-plan/shot-planner';
@@ -10,6 +12,7 @@ const NO_VALUE = '--';
 /** Where the scene was, and the ISO, aperture and filters that turn it into the time. */
 @Component({
   selector: 'app-recipe-rows',
+  imports: [RouterLink, RepeatOnHold],
   templateUrl: './recipe-rows.html',
   styleUrl: './recipe-rows.css',
 })
