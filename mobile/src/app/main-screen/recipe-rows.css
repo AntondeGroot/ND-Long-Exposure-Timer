@@ -45,3 +45,21 @@ dd {
   background: var(--recess);
   font-size: 1.5rem;
 }
+
+.opens {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: inherit;
+  text-decoration: none;
+}
+
+.opens::after {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.125rem 0 0.5rem;
+  border: solid currentcolor;
+  border-width: 2px 2px 0 0;
+  content: '';
+  rotate: 45deg;
+}

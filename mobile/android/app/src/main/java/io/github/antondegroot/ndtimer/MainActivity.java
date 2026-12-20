@@ -3,8 +3,10 @@ package io.github.antondegroot.ndtimer;
 import android.Manifest;
 import android.os.Build;
 import android.os.Bundle;
+import android.webkit.WebView;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.OnBackPressedCallback;
 import com.getcapacitor.BridgeActivity;
 import io.github.antondegroot.ndtimer.plugin.NdCameraPlugin;
 
@@ -16,6 +18,19 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         askToShowTheCountdown();
+        goBackThroughTheScreens();
+    }
+
+    /** Back closes a screen such as the scenario list. Capacitor alone would leave the app. */
+    private void goBackThroughTheScreens() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView screens = getBridge().getWebView();
+                if (screens.canGoBack()) screens.goBack();
+                else moveTaskToBack(true);
+            }
+        });
     }
 
     /** Without this a shot still runs, but its countdown never shows in the notification shade. */

@@ -7,9 +7,23 @@
     <dt>ISO</dt>
     @if (plan().byHand; as byHand) {
       <dd class="stepper">
-        <button type="button" aria-label="Lower ISO" (click)="stepIso(byHand.iso, -1)">−</button>
+        <button
+          type="button"
+          appRepeatOnHold
+          aria-label="Lower ISO"
+          (click)="stepIso(byHand.iso, -1)"
+        >
+          −
+        </button>
         <span>{{ byHand.iso }}</span>
-        <button type="button" aria-label="Higher ISO" (click)="stepIso(byHand.iso, 1)">+</button>
+        <button
+          type="button"
+          appRepeatOnHold
+          aria-label="Higher ISO"
+          (click)="stepIso(byHand.iso, 1)"
+        >
+          +
+        </button>
       </dd>
     } @else {
       <dd>{{ iso() }}</dd>
@@ -19,11 +33,21 @@
     <dt>Aperture</dt>
     @if (plan().byHand; as byHand) {
       <dd class="stepper">
-        <button type="button" aria-label="Wider" (click)="stepAperture(byHand.aperture, -1)">
+        <button
+          type="button"
+          appRepeatOnHold
+          aria-label="Wider"
+          (click)="stepAperture(byHand.aperture, -1)"
+        >
           −
         </button>
         <span>f/{{ byHand.aperture }}</span>
-        <button type="button" aria-label="Narrower" (click)="stepAperture(byHand.aperture, 1)">
+        <button
+          type="button"
+          appRepeatOnHold
+          aria-label="Narrower"
+          (click)="stepAperture(byHand.aperture, 1)"
+        >
           +
         </button>
       </dd>
@@ -41,6 +65,8 @@
   </div>
   <div>
     <dt>Scenario</dt>
-    <dd>{{ plan().scenario.name }}</dd>
+    <dd>
+      <a class="opens" routerLink="/scenarios">{{ plan().scenario.name }}</a>
+    </dd>
   </div>
 </dl>
