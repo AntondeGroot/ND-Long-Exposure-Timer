@@ -24,8 +24,14 @@ describe('SettingsScreen', () => {
     expect(savedSettings()).toMatchObject(changed);
   });
 
+  it('turns night mode on', () => {
+    fixture.nativeElement.querySelector('input').click();
+
+    expect(savedSettings().nightMode).toBe(true);
+  });
+
   it('takes a filter out of the bag', () => {
-    const [nd2]: HTMLInputElement[] = fixture.nativeElement.querySelectorAll('input');
+    const [, nd2]: HTMLInputElement[] = fixture.nativeElement.querySelectorAll('input');
     expect(nd2.checked).toBe(true);
 
     nd2.click();

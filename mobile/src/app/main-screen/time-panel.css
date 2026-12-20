@@ -29,7 +29,7 @@ button:disabled {
 .tag {
   padding: 0 0.5rem;
   border-radius: 0.375rem;
-  background: rgb(255 255 255 / 0.16);
+  background: var(--on-glass-faint);
   font-size: 1rem;
 }
 
@@ -54,7 +54,7 @@ button:disabled {
   width: 3.5rem;
   height: 4.5rem;
   border-radius: 0.75rem;
-  background: rgb(255 255 255 / 0.16);
+  background: var(--on-glass-faint);
   font-size: 1.5rem;
 }
 
@@ -84,13 +84,13 @@ button:disabled {
 
 .seconds button {
   border-radius: 0.75rem;
-  background: rgb(255 255 255 / 0.16);
+  background: var(--on-glass-faint);
   font-weight: 600;
 }
 
 .seconds .done {
   background: var(--on-glass);
-  color: var(--ink);
+  color: var(--glass-dense);
 }
 
 .aim {

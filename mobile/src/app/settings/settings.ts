@@ -9,6 +9,7 @@ export const DELAYS_SECONDS: readonly number[] = [0, 2, 5, 8, 10, 15, 20, 30];
 export interface Settings extends CameraLimits {
   readonly filterBag: FilterBag;
   readonly delaySeconds: number;
+  readonly nightMode: boolean;
 }
 
 /** Every filter and every lens, so that the app is useful before it is configured. */
@@ -18,6 +19,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lowestAperture: APERTURES[0],
   highestAperture: APERTURES.at(-1)!,
   delaySeconds: 8,
+  nightMode: false,
 };
 
 /** How far the lens opens. Stops at its other end, so there is always an aperture left. */
