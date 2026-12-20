@@ -11,3 +11,8 @@ export const APERTURES: readonly number[] = [
   4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10,
   11, 13, 14, 16, 18, 20, 22,
 ];
+
+/** The next value along a ladder from one that is on it. The ends stay put. */
+export function stepped(ladder: readonly number[], value: number, direction: 1 | -1): number {
+  return ladder[ladder.indexOf(value) + direction] ?? value;
+}

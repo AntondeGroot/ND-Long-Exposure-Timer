@@ -1,0 +1,47 @@
+:host {
+  display: grid;
+}
+
+dl {
+  display: grid;
+  grid-auto-rows: minmax(var(--touch), 1fr);
+  max-height: 30rem;
+  margin: 0;
+  padding: 0 var(--edge);
+}
+
+dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dl > div + div {
+  border-top: 1px solid var(--recess);
+}
+
+dt {
+  color: var(--ink-quiet);
+}
+
+dd {
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: var(--touch) 5rem var(--touch);
+  align-items: center;
+  text-align: center;
+}
+
+.stepper button {
+  height: 2.75rem;
+  border-radius: 0.5rem;
+  background: var(--recess);
+  font-size: 1.5rem;
+}

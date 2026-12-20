@@ -1,0 +1,46 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.chooser {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 1rem var(--edge) 0.25rem;
+  border-radius: 0.75rem;
+  background: var(--recess);
+}
+
+.chooser button {
+  min-height: var(--touch);
+  border-radius: inherit;
+  color: var(--ink-quiet);
+}
+
+.chooser button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.chooser button:disabled {
+  opacity: 0.4;
+}
+
+app-recipe-rows {
+  flex: 1;
+}
+
+.sync {
+  min-height: 3.5rem;
+  margin: 0.75rem var(--edge) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.sync:disabled {
+  opacity: 0.4;
+}

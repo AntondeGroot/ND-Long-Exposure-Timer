@@ -5,6 +5,7 @@ import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
+import io.github.antondegroot.ndtimer.camera.FAKE_METERED_EXPOSURE
 import io.github.antondegroot.ndtimer.exposure.BootClock
 import io.github.antondegroot.ndtimer.exposure.ExposureState
 import io.github.antondegroot.ndtimer.service.ExposureCommands
@@ -30,6 +31,9 @@ class NdCameraPlugin : Plugin() {
             ExposureStatus.state.collect { notifyListeners(STATE_EVENT, toJs(it)) }
         }
     }
+
+    @PluginMethod
+    fun readExposure(call: PluginCall) = call.resolve(FAKE_METERED_EXPOSURE.toJs())
 
     @PluginMethod
     fun shoot(call: PluginCall) {
