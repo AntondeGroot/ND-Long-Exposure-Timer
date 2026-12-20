@@ -22,7 +22,24 @@ button:disabled {
 
 .status {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tag {
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 0.16);
+  font-size: 1rem;
+}
+
+/* The margins give the link a full touch target without making the panel taller. */
+.status a {
+  margin: -0.75rem calc(-1 * var(--edge)) -0.75rem auto;
+  padding: 0.75rem var(--edge);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 /* Both states are equally tall, so the rows below do not jump when setting starts. */

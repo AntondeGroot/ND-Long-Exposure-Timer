@@ -1,0 +1,33 @@
+section {
+  padding: 1.25rem var(--edge) 0;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0.125rem 0 0.25rem;
+  color: var(--ink-quiet);
+  font-size: 1rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+}
+
+.row + .row {
+  border-top: 1px solid var(--recess);
+}
+
+input {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  accent-color: var(--ink);
+}

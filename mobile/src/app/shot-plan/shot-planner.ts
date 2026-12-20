@@ -2,7 +2,8 @@ import { computed, Injectable, signal } from '@angular/core';
 import type { Exposure } from '../exposure/exposure-maths';
 import type { CameraSettings } from '../recipe/recipe';
 import type { Scenario } from '../scenarios/scenario';
-import { DEFAULT_SETTINGS, type Settings } from '../settings/settings';
+import { savedSettings, saveSettings } from '../settings/saved-settings';
+import type { Settings } from '../settings/settings';
 import {
   FIRST_PLAN,
   onAuto,
@@ -21,7 +22,7 @@ import {
 @Injectable({ providedIn: 'root' })
 export class ShotPlanner {
   private readonly currentPlan = signal(FIRST_PLAN);
-  private readonly currentSettings = signal(DEFAULT_SETTINGS);
+  private readonly currentSettings = signal(savedSettings());
 
   readonly plan = this.currentPlan.asReadonly();
   readonly settings = this.currentSettings.asReadonly();
@@ -53,5 +54,6 @@ export class ShotPlanner {
 
   changeSettings(change: (settings: Settings) => Settings): void {
     this.currentSettings.update(change);
+    saveSettings(this.settings());
   }
 }

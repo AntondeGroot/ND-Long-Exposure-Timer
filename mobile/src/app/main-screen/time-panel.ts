@@ -1,4 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   isSecondAnAdjustment,
   longer,
@@ -18,7 +19,7 @@ const DARKEST_AT_STOPS = 13;
 /** The exposure time, behind glass: the panel darkens with the filters on the lens. */
 @Component({
   selector: 'app-time-panel',
-  imports: [RepeatOnHold],
+  imports: [RepeatOnHold, RouterLink],
   templateUrl: './time-panel.html',
   styleUrl: './time-panel.css',
   host: { '[style.--density]': 'density()', '[class.setting]': 'isSetting()' },
