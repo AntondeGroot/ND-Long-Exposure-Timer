@@ -16,6 +16,9 @@
 
   --edge: 1.25rem;
   --touch: 3rem;
+
+  /* Behind the app while it starts: black, because a white flash undoes a dark-adapted eye. */
+  background: #000;
 }
 
 * {
@@ -24,13 +27,18 @@
 
 body {
   margin: 0;
-  background: var(--paper);
   color: var(--ink);
   font:
     400 1.125rem/1.3 Barlow,
     system-ui,
     sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+app-root {
+  display: block;
+  min-height: 100dvh;
+  background: var(--paper);
 }
 
 button {
