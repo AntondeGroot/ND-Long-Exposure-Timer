@@ -9,6 +9,8 @@ package io.github.antondegroot.ndtimer.camera
  * moment the shutter opens until the frame is written, and nothing else may close it.
  */
 interface CameraSession {
+    suspend fun apply(settings: CameraSettings)
+
     suspend fun openShutter()
 
     suspend fun closeShutter()

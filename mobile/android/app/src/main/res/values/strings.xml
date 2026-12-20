@@ -6,6 +6,7 @@
     <string name="custom_url_scheme">io.github.antondegroot.ndtimer</string>
     <string name="notification_channel">Exposure in progress</string>
     <string name="cancel">Cancel</string>
+    <string name="state_delaying">Waiting to open the shutter</string>
     <string name="state_opening">Opening the shutter</string>
     <string name="state_open">Shutter open</string>
     <string name="state_writing">Camera is saving the frame</string>

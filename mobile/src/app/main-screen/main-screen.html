@@ -16,4 +16,7 @@
 
 <app-recipe-rows />
 
-<button type="button" class="sync" [disabled]="isReading()" (click)="camera.sync()">Sync</button>
+<div class="actions">
+  <button type="button" class="sync" [disabled]="isReading()" (click)="camera.sync()">Sync</button>
+  <button type="button" class="shoot" [disabled]="isReading()" (click)="shoot()">Shoot</button>
+</div>

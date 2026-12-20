@@ -1,0 +1,28 @@
+button {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 4rem;
+  border: 2px solid currentcolor;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Fills while it is held, which shows how long is long enough. */
+button::before {
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+  content: '';
+  opacity: 0.3;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+button.holding::before {
+  transform: scaleX(1);
+  transition: transform var(--hold) linear;
+}

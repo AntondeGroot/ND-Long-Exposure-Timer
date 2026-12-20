@@ -7,6 +7,8 @@
   --glass-clear: #3a6f95;
   --glass-dense: #0c1a33;
   --on-glass: #fff;
+  /* Only for the shutter: the Shoot button and the bar while it is open. */
+  --shutter: #f2ac3d;
   --paper: #f3f7fa;
   --recess: #d9e4ec;
   --ink: #13233a;

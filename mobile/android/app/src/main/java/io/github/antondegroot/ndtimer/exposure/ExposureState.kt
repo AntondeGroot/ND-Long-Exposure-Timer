@@ -4,11 +4,14 @@ package io.github.antondegroot.ndtimer.exposure
 sealed interface ExposureState {
     data object Idle : ExposureState
 
-    /** Asked to shoot; the shutter is not open yet. */
+    /** Waiting for the tripod to go still; the shutter opens at [opensAt], a [BootClock] reading. */
+    data class Delaying(val opensAt: Long) : ExposureState
+
+    /** The camera is being told to open the shutter. */
     data object Opening : ExposureState
 
-    /** The shutter is open and closes at [closesAt], a [BootClock] reading. */
-    data class Open(val closesAt: Long) : ExposureState
+    /** The shutter is open. Both times are [BootClock] readings. */
+    data class Open(val openedAt: Long, val closesAt: Long) : ExposureState
 
     data object WritingFrame : ExposureState
 
