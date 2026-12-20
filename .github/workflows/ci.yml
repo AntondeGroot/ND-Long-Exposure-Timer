@@ -94,13 +94,34 @@ jobs:
           mutmut export-cicd-stats
           python scripts/mutation-score.py
 
+  # The phone app. `npm ci` refuses a package.json and a lockfile that disagree, so a
+  # Renovate update that could not resolve fails here instead of merging itself.
+  mobile:
+    name: mobile
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: mobile/.node-version
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - name: build
+        run: npm run build
+      - name: tests
+        run: npm test -- --watch=false
+
   # The one required check. `always()` makes it run even when a gate failed or was
   # cancelled - otherwise it would be skipped, and a skipped required check counts
   # as passed. It passes only when every gate it waits for succeeded.
   ci-passed:
     name: ci
     if: always()
-    needs: [lint, tests, mutation]
+    needs: [lint, tests, mutation, mobile]
     runs-on: ubuntu-latest
     steps:
       - name: every gate passed
